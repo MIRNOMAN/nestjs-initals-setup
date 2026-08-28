@@ -30,7 +30,8 @@ async function bootstrap() {
 
   // ── CORS ─────────────────────────────────────────────────────
   app.enableCors({
-    origin: corsOrigin === '*' ? '*' : corsOrigin!.split(',').map((o) => o.trim()),
+    origin:
+      corsOrigin === '*' ? '*' : corsOrigin.split(',').map((o) => o.trim()),
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
@@ -76,7 +77,7 @@ async function bootstrap() {
   // ── Graceful Shutdown ────────────────────────────────────────
   app.enableShutdownHooks();
 
-  await app.listen(port!);
+  await app.listen(port);
 
   const logger = new Logger('Bootstrap');
   logger.log(`🚀 Server running on http://localhost:${port}`);
@@ -84,4 +85,4 @@ async function bootstrap() {
   logger.log(`🌍 Environment: ${nodeEnv}`);
 }
 
-bootstrap();
+void bootstrap();
